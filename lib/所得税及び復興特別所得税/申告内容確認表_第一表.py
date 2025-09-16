@@ -105,59 +105,6 @@ class 所得金額等:
         """
         12. 所得金額等 -> 合計
         """
-        return self.総所得金額等
-
-    @property
-    def 総所得金額(self) -> int:
-        """
-        総所得金額
-        ・申告分離課税を加算しない
-        ・繰越控除適用後の金額 (TODO)
-        ・所得控除を差し引かない
-
-        参考:
-            合計所得金額、総所得金額、総所得金額等の違い／さつま町公式ホームページ
-            https://www.satsuma-net.jp/soshiki/yakuba/1005/3/zeikin/chokenminzei_juminzei/6766.html
-        """
-        total = 0
-        total += self.所得金額等_事業_営業等
-        total += self.所得金額等_給与
-        total += self.所得金額等_雑_業務
-        return total
-
-    @property
-    def 合計所得金額(self) -> int:
-        """
-        合計所得金額
-        ・申告分離課税を加算する (TODO)
-        ・繰越控除適用前の金額
-        ・所得控除を差し引かない
-
-        参考:
-            合計所得金額、総所得金額、総所得金額等の違い／さつま町公式ホームページ
-            https://www.satsuma-net.jp/soshiki/yakuba/1005/3/zeikin/chokenminzei_juminzei/6766.html
-
-            専門用語集｜国税庁
-            https://www.nta.go.jp/taxes/shiraberu/taxanswer/yogo/senmon.htm#word2
-        """
-        total = 0
-        total += self.所得金額等_事業_営業等
-        total += self.所得金額等_給与
-        total += self.所得金額等_雑_業務
-        return total
-
-    @property
-    def 総所得金額等(self) -> int:
-        """
-        総所得金額等
-        ・申告分離課税を加算する (TODO)
-        ・繰越控除適用後の金額 (TODO)
-        ・所得控除を差し引かない
-
-        参考:
-            専門用語集｜国税庁
-            https://www.nta.go.jp/taxes/shiraberu/taxanswer/yogo/senmon.htm#word1
-        """
         total = 0
         total += self.所得金額等_事業_営業等
         total += self.所得金額等_給与
@@ -392,7 +339,9 @@ class 所得税_所得控除:
         kihu = self.特定寄附金額
 
         # （2） その年の総所得金額等の40パーセント相当額
-        shotoku40per = math.floor(self.所得金額等.総所得金額等 * 0.40)
+        # TODO: 所得金額等_合計ではなく総所得金額等を参照する
+        #       ただし、多くの場合住民税の方での上限の方が低いため影響が出るケースは少ない
+        shotoku40per = math.floor(self.所得金額等.所得金額等_合計 * 0.40)
 
         # （1）または（2）のいずれか低い金額 - 2000円 ＝ 寄附金控除額
         return min(kihu, shotoku40per) - 2000

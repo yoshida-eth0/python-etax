@@ -3,17 +3,16 @@ import math
 import pandas as pd
 from context import get_context
 from utils import in_range
-from 所得税及び復興特別所得税.申告内容確認表_第一表 import 所得金額等
-from 納税者 import 納税者
+from 所得税及び復興特別所得税.申告内容確認表 import 所得税及び復興特別所得税の申告内容確認表
 
 
 class 国民健康保険:
     """
     国民健康保険
     """
-    def __init__(self, 所得金額等: 所得金額等, 納税者: 納税者):
-        self.所得金額等 = 所得金額等
-        self.納税者 = 納税者
+    def __init__(self, 所得税及び復興特別所得税の申告内容確認表: 所得税及び復興特別所得税の申告内容確認表):
+        self.所得税及び復興特別所得税の申告内容確認表 = 所得税及び復興特別所得税の申告内容確認表
+        self.納税者 = 所得税及び復興特別所得税の申告内容確認表.納税者
 
     @property
     def 保険料(self) -> int:
@@ -38,7 +37,7 @@ class 国民健康保険:
             raise NotImplementedError('Context.国民健康保険')
 
         # 軽減割合
-        割合 = 1.0 - impl.低所得世帯軽減割合(self.所得金額等.総所得金額)
+        割合 = 1.0 - impl.低所得世帯軽減割合(self.所得税及び復興特別所得税の申告内容確認表.総所得金額)
 
         # 区分別保険料
         result = {}
@@ -71,7 +70,7 @@ class 国民健康保険:
         if impl is None:
             raise NotImplementedError('Context.住民税_基礎控除')
 
-        return self.所得金額等.総所得金額等 - impl.住民税_基礎控除(self.所得金額等.合計所得金額)
+        return self.所得税及び復興特別所得税の申告内容確認表.総所得金額等 - impl.住民税_基礎控除(self.所得税及び復興特別所得税の申告内容確認表.合計所得金額)
 
     def to_dataframe(self) -> pd.DataFrame:
         """
