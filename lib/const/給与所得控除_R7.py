@@ -17,6 +17,7 @@ class 給与所得控除_R7(I給与所得控除):
 
         令和７年度税制改正による所得税の基礎控除の見直し等について（源泉所得税関係）
         https://www.nta.go.jp/publication/pamph/gensen/0025004-025.pdf
+        ref/所得税の基礎控除の見直し等について（源泉所得税関係）_R7.pdf
 
         令和７年分の年末調整等のための給与所得控除後の給与等の金額の表
         https://www.nta.go.jp/publication/pamph/gensen/nencho2025/pdf/114.pdf

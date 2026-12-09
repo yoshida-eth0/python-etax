@@ -12,8 +12,9 @@ class 住民税_基礎控除_R3(I住民税_基礎控除):
     住民税 基礎控除 令和3年度(令和2年に得た所得)以降の定義
 
     参考:
-        杉並区 令和6年度 わたしたちの区税 P15
-        https://www.city.suginami.tokyo.jp/_res/projects/default_project/_page_/001/014/046/r6kuzei.pdf.pdf
+        杉並区 令和8年度 わたしたちの区税 P13
+        https://www.city.suginami.tokyo.jp/documents/7168/r8kuzei.pdf
+        ref/杉並区_わたしたちの区税_令和8年度.pdf
     """
     __住民税_基礎控除の定義: dict[range,int] = {
         # 2,400万円以下

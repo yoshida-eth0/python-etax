@@ -15,9 +15,11 @@ class 介護保険_R6(I介護保険):
     参考：
         都道府県毎の保険料額表 | 協会けんぽ | 全国健康保険協会
         https://www.kyoukaikenpo.or.jp/g7/cat330/sb3150/
+        ref/健康保険・厚生年金保険の保険料額表_R6_東京.pdf
 
         令和６年度 介護保険料率について
         https://www.kyoukaikenpo.or.jp/file/20240109_shiryou2-3.pdf
+        ref/協会けんぽの介護保険料率について.pdf
     """
     __標準報酬額区分の定義: dict[range,標準額区分] = {
         range(-sys.maxsize,      93_000): 標準額区分(等級= 1, 月額= 88_000),

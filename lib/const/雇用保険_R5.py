@@ -10,11 +10,15 @@ from utils import get_range_dict_value
 
 class 雇用保険_R5(I雇用保険):
     """
-    健康保険 令和5年4月1日から令和6年3月31日まで
+    雇用保険 令和5年4月1日から令和6年3月31日まで
 
     参考：
         雇用保険料率について ｜厚生労働省
         https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000108634.html
+
+        令和５年度雇用保険料率のご案内
+        https://www.mhlw.go.jp/content/001050206.pdf
+        ref/雇用保険料率_R5.pdf
     """
     __雇用保険率の定義: dict[事業の種類名,雇用保険料率] = {
         '一般の事業':               雇用保険料率(失業等給付_育児休業給付の保険料率=0.006, 雇用保険二事業の保険料率=0.0035),
